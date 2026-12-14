@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FF7A3D">
+  <title>Bé Học Toán</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h13V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.5" y="3" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="9" cy="6" r="2.4" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="15.5" cy="12" r="2.4" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="7.5" cy="18" r="2.4" fill="#fff" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z" fill="currentColor"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+      <symbol id="i-del" viewBox="0 0 24 24"><path d="M9 5.5h11v13H9l-6-6.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 9.5l5 5M17 9.5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ Mở đầu ============ -->
+  <section class="screen active" id="screen-start">
+    <div class="start">
+      <img class="start-logo" src="icons/icon-192.png" alt="" width="132" height="132">
+      <h1>Bé Học Toán</h1>
+      <p class="start-sub">Cộng, trừ theo hàng dọc</p>
+      <button class="btn btn-primary btn-xl" id="btn-start">Bắt đầu</button>
+      <p class="env-note" id="env-note"></p>
+    </div>
+  </section>
+
+  <!-- ============ Trang chủ ============ -->
+  <section class="screen" id="screen-home">
+    <header class="topbar">
+      <button class="icon-btn hold-btn" id="btn-settings" aria-label="Cài đặt cho bố mẹ (giữ 1 giây)"><svg><use href="#i-sliders"/></svg></button>
+      <div class="topbar-title">Bé Học Toán</div>
+      <div class="star-pill"><svg><use href="#i-star"/></svg><span class="star-count">0</span></div>
+    </header>
+    <main class="home">
+      <h2 class="home-q" id="home-q">Con muốn học phép gì?</h2>
+      <div class="choices" id="choose-op">
+        <button class="choice plus" data-op="+"><span class="choice-sign">+</span><span class="choice-label">Phép cộng</span></button>
+        <button class="choice minus" data-op="-"><span class="choice-sign">−</span><span class="choice-label">Phép trừ</span></button>
+      </div>
+      <div class="choices hidden" id="choose-n">
+        <button class="choice digits" data-n="2"><span class="mini-boxes"><i></i><i></i></span><span class="choice-label">2 chữ số</span></button>
+        <button class="choice digits" data-n="3"><span class="mini-boxes"><i></i><i></i><i></i></span><span class="choice-label">3 chữ số</span></button>
+      </div>
+      <button class="link-btn hidden" id="btn-back-op"><svg><use href="#i-back"/></svg>Chọn lại phép tính</button>
+      <p class="gear-hint hidden" id="gear-hint">Bố mẹ: giữ nút cài đặt khoảng 1 giây để mở.</p>
+    </main>
+  </section>
+
+  <!-- ============ Làm bài ============ -->
+  <section class="screen" id="screen-problem">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-home" aria-label="Về trang chủ"><svg><use href="#i-home"/></svg></button>
+      <div class="problem-title" id="problem-title"></div>
+      <div class="topbar-right">
+        <div class="star-pill"><svg><use href="#i-star"/></svg><span class="star-count">0</span></div>
+        <button class="icon-btn" id="btn-replay" aria-label="Nghe lại"><svg><use href="#i-sound"/></svg></button>
+      </div>
+    </header>
+    <main class="play">
+      <div class="board-wrap">
+        <div class="board" id="board"></div>
+      </div>
+      <div class="side">
+        <div class="bubble" id="bubble">
+          <div class="avatar" aria-hidden="true">🦉</div>
+          <div class="bubble-body">
+            <div class="phase-pill" id="phase-pill"></div>
+            <div class="bubble-text" id="bubble-text"></div>
+          </div>
+        </div>
+        <div class="voice off" id="voice">
+          <button class="mic" id="btn-mic" aria-label="Bấm để trả lời"><svg><use href="#i-mic"/></svg></button>
+          <div class="voice-info">
+            <div class="mic-label" id="mic-label">Bấm micro để trả lời</div>
+            <div class="heard" id="heard"></div>
+          </div>
+          <div class="parent" id="parent">
+            <span>Bố mẹ chấm</span>
+            <button class="pbtn ok" id="btn-ok" aria-label="Bé trả lời đúng"><svg><use href="#i-check"/></svg></button>
+            <button class="pbtn no" id="btn-no" aria-label="Bé trả lời sai"><svg><use href="#i-x"/></svg></button>
+          </div>
+        </div>
+        <div class="work" id="work">
+          <div class="tray" id="tray"></div>
+          <div class="keypad" id="keypad">
+            <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+            <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+            <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+            <button data-key="del" class="key-del" aria-label="Xoá"><svg><use href="#i-del"/></svg></button>
+            <button data-key="0">0</button>
+            <span></span>
+          </div>
+          <button class="btn btn-go hidden" id="btn-done"><svg><use href="#i-check"/></svg>Xong</button>
+        </div>
+        <form class="debug hidden" id="debug"><input id="debug-input" placeholder="Gõ câu bé nói rồi Enter" autocomplete="off"><button>Gửi</button></form>
+      </div>
+    </main>
+
+    <div class="overlay hidden" id="celebrate">
+      <div class="confetti" id="confetti"></div>
+      <div class="cele-card">
+        <div class="cele-star"><svg><use href="#i-star"/></svg></div>
+        <div class="cele-title" id="cele-title">Giỏi quá!</div>
+        <div class="cele-eq" id="cele-eq"></div>
+        <div class="cele-actions">
+          <button class="btn btn-ghost" id="btn-cele-home">Về trang chủ</button>
+          <button class="btn btn-primary" id="btn-next">Bài tiếp theo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Cài đặt ============ -->
+  <section class="screen" id="screen-settings">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-settings-back" aria-label="Quay lại"><svg><use href="#i-back"/></svg></button>
+      <div class="topbar-title">Cài đặt cho bố mẹ</div>
+      <div class="topbar-spacer"></div>
+    </header>
+    <main class="settings">
+      <div class="card">
+        <h3>Giọng đọc</h3>
+        <label class="row">Giọng <select id="set-voice"></select></label>
+        <label class="row">Tốc độ <input type="range" id="set-rate" min="0.6" max="1.3" step="0.05"><span class="val" id="rate-val"></span></label>
+        <div class="row-btns"><button class="btn" id="btn-test-voice">Nghe thử</button></div>
+        <p class="note" id="voice-note"></p>
+      </div>
+      <div class="card">
+        <h3>Nghe giọng bé</h3>
+        <label class="check"><input type="checkbox" id="set-auto"> Tự động nghe sau mỗi câu hỏi</label>
+        <label class="check"><input type="checkbox" id="set-heard"> Hiện chữ “app nghe được”</label>
+        <label class="check"><input type="checkbox" id="set-parent"> Hiện nút “Bố mẹ chấm” ✓ / ✗</label>
+        <div class="row-btns">
+          <button class="btn" id="btn-mic-test">Thử micro</button>
+          <button class="btn btn-primary" id="btn-calib">Luyện giọng cho bé</button>
+        </div>
+        <div class="mic-test" id="mic-test"></div>
+      </div>
+      <div class="card">
+        <h3>Bài toán</h3>
+        <label class="row">Có nhớ / có mượn
+          <select id="set-carry">
+            <option value="mix">Lúc có, lúc không</option>
+            <option value="yes">Luôn có</option>
+            <option value="no">Không có</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="set-text"> Hiện chữ câu hỏi trên màn hình</label>
+      </div>
+      <div class="card">
+        <h3>Từ điển phát âm của bé</h3>
+        <p class="note">Khi bé nói chưa chuẩn, app ghi nhớ: app nghe thành “…” thì hiểu là “…”. Xoá dòng nào bị ghi nhầm.</p>
+        <ul class="dict-list" id="dict-list"></ul>
+        <form class="dict-add" id="dict-add">
+          <input id="dict-heard" placeholder="App nghe thành (vd: đằng chước)" autocomplete="off">
+          <input id="dict-target" placeholder="Hiểu là (vd: đằng trước)" autocomplete="off">
+          <button class="btn">Thêm</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Sao thưởng</h3>
+        <p>Bé đang có <b class="star-count">0</b> sao.</p>
+        <div class="row-btns"><button class="btn" id="btn-reset-stars">Đặt lại về 0</button></div>
+      </div>
+      <p class="version">Bé Học Toán · phiên bản 1.0</p>
+    </main>
+  </section>
+
+  <!-- ============ Luyện giọng ============ -->
+  <section class="screen" id="screen-calib">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-calib-back" aria-label="Quay lại"><svg><use href="#i-back"/></svg></button>
+      <div class="topbar-title">Luyện giọng cho bé</div>
+      <div class="topbar-spacer"></div>
+    </header>
+    <main class="settings">
+      <div class="card">
+        <p>Bấm nút micro cạnh mỗi từ: app đọc mẫu, rồi bé nói theo. Nếu app nghe chưa đúng, app sẽ <b>ghi nhớ cách bé nói</b> để lần sau hiểu bé.</p>
+        <p class="note" id="calib-note"></p>
+      </div>
+      <div id="calib-groups"></div>
+    </main>
+  </section>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

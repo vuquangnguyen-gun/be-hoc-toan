@@ -1,6 +1,6 @@
 /* Lưu sẵn các tệp của app để mở nhanh và mở được khi mạng yếu.
    Luôn thử lấy bản mới trên mạng trước, chỉ dùng bản lưu khi mất mạng. */
-const CACHE = 'be-hoc-toan-v1';
+const CACHE = 'be-hoc-toan-v2';
 const ASSETS = [
   './',
   './index.html',
